@@ -37,6 +37,60 @@ APPENDIX9_BENCHMARKS = [
 REQUIRED_COLS = {"Index", "tpm", "td", "tv", "tp(r)"}
 
 
+# ---------------------------------------------------------------------------
+# classification_vintage (Decision 0014 / SI-3, CH9-F4 fix)
+# ---------------------------------------------------------------------------
+# The ch9 I-O benchmark cross-sections span two industry-classification eras:
+#   1947/1958/1963/1967/1972 -> Ochoa 71-order on a SIC basis        = SIC71
+#   1998                      -> BEA 65-order on a NAICS basis        = NAICS65
+# These orders are NOT conformable; silently concatenating rows across them is a
+# latent splice error. classification_vintage tags each cross-section so the
+# chopped-writer guard can refuse a mixed-vintage concat.
+VINTAGE_BY_YEAR: dict[int, str] = {
+    1947: "SIC71", 1958: "SIC71", 1963: "SIC71", 1967: "SIC71", 1972: "SIC71",
+    1998: "NAICS65",
+}
+
+# Persistent subseries-id suffixes -> vintage. Benchmark cross-section subseries only;
+# cross-benchmark aggregates/derived (e.g. S902-ROBS, S903-R-*, S903-PWT-*) return ""
+# (guard-not-applicable) so they are never flagged by the per-subseries vintage guard.
+_SIC71_SUFFIXES = ("_1947F", "_1958F", "_1963F", "_1967F", "_1972F",
+                   "-47", "-58", "-63", "-67", "-72")
+_NAICS65_SUFFIXES = ("_1998C", "_1998F", "-98CIRC", "-98FIX")
+
+
+def assert_benchmark_vintage(year: int, label: str = "") -> str:
+    """Return the known classification_vintage for a benchmark year; raise on mismatch.
+
+    The CH9-F4 loader assertion (Decision 0014): a benchmark year must resolve to its
+    registered classification era. Raises AssertionError if the year is unknown or the
+    label's embedded year disagrees.
+    """
+    if year not in VINTAGE_BY_YEAR:
+        raise AssertionError(
+            f"ch9 benchmark year {year} has no registered classification_vintage "
+            f"(known: {sorted(VINTAGE_BY_YEAR)})"
+        )
+    vintage = VINTAGE_BY_YEAR[year]
+    if label:
+        # label embeds the year (e.g. '1947F', '1998C'); sanity-check it agrees.
+        expect_naics = str(year) == "1998"
+        is_naics = vintage == "NAICS65"
+        if expect_naics != is_naics:  # pragma: no cover - defensive
+            raise AssertionError(f"ch9 label {label!r} vs year {year} vintage mismatch")
+    return vintage
+
+
+def classification_vintage_for_subseries(subseries_id: str) -> str:
+    """Map an I-O subseries_id to its classification_vintage by suffix ("" if aggregate)."""
+    s = subseries_id.upper()
+    if s.endswith(_NAICS65_SUFFIXES):
+        return "NAICS65"
+    if s.endswith(_SIC71_SUFFIXES):
+        return "SIC71"
+    return ""
+
+
 def read_benchmark(filename: str) -> pd.DataFrame:
     """Read an Appendix9_*fixed.xlsx or Appendix9_1998*.xlsx workbook.
 
