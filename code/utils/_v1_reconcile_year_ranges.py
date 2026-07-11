@@ -4,6 +4,9 @@ by the Stage 7 viz agent.
 
 These are metadata fixes only; chopped CSVs (the source of truth for shipped
 data) are unchanged.
+
+One-shot migration, executed 2026-05-27, retained for provenance; not on any
+execution path.
 """
 from __future__ import annotations
 
