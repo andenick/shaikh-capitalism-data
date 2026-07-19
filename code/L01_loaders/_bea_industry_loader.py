@@ -100,7 +100,7 @@ def panel_to_long(
                 "value": value,
                 "subseries_id": sub_id,
                 "source_id": subsource_id,
-                "units": "rate_decimal_log_diff",
+                "units": "decimal_annual_growth_rate",
                 "industry": ind,
             })
     return pd.DataFrame(rows)

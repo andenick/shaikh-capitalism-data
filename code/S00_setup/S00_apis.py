@@ -50,20 +50,31 @@ def _retry_get(url: str, params: dict) -> requests.Response:
 # --------------------------------------------------------------------------- FRED
 def fred_observations(
     series_id: str,
-    frequency: str = "a",
+    frequency: Optional[str] = "a",
     aggregation_method: str = "avg",
     observation_start: Optional[str] = None,
     observation_end: Optional[str] = None,
     ttl_days: Optional[int] = 30,
+    realtime_start: Optional[str] = None,
+    realtime_end: Optional[str] = None,
 ) -> pd.DataFrame:
-    """Fetch FRED series observations.
+    """Fetch FRED / ALFRED series observations (the shared pinned-fetch path).
 
     Parameters
     ----------
     series_id : FRED series identifier (e.g. 'INDPRO').
-    frequency : 'a' annual, 'q' quarterly, 'm' monthly (default annual).
-    aggregation_method : 'avg' (mean), 'sum', 'eop' end-of-period.
+    frequency : 'a' annual, 'q' quarterly, 'm' monthly, or ``None`` for the
+        series' NATIVE frequency (no FRED-side aggregation — the drop-in for the
+        legacy ``fred_csv_observations`` transport used by the Ch10 extension
+        loaders, which aggregate client-side).
+    aggregation_method : 'avg' (mean), 'sum', 'eop' end-of-period. Ignored when
+        ``frequency is None`` (native).
     observation_start, observation_end : YYYY-MM-DD strings (optional).
+    realtime_start, realtime_end : ALFRED vintage window (YYYY-MM-DD). When both
+        are set to the SAME date the response is the vintage of the data AS IT
+        EXISTED ON THAT DATE (SI-1 reproducibility pinning; see
+        ``config/VINTAGE_MANIFEST.json`` and ``utils.vintage_manifest``). When
+        omitted, FRED returns the LATEST vintage (non-reproducible).
 
     Returns
     -------
@@ -72,12 +83,16 @@ def fred_observations(
     if not S00_config.have_key("FRED_API_KEY"):
         raise ApiUnavailable("FRED_API_KEY not set — cannot call FRED")
 
+    # realtime params are part of the cache key so a pinned vintage caches
+    # separately from a latest-vintage fetch (reproducibility).
     query = {
         "series_id": series_id,
         "frequency": frequency,
-        "aggregation_method": aggregation_method,
+        "aggregation_method": aggregation_method if frequency is not None else None,
         "observation_start": observation_start,
         "observation_end": observation_end,
+        "realtime_start": realtime_start,
+        "realtime_end": realtime_end,
     }
     cached = S00_cache.get("fred", query, ttl_days=ttl_days)
     if cached is not None:
@@ -87,13 +102,18 @@ def fred_observations(
         "series_id": series_id,
         "api_key": S00_config.get_key("FRED_API_KEY"),
         "file_type": "json",
-        "frequency": frequency,
-        "aggregation_method": aggregation_method,
     }
+    if frequency is not None:
+        params["frequency"] = frequency
+        params["aggregation_method"] = aggregation_method
     if observation_start:
         params["observation_start"] = observation_start
     if observation_end:
         params["observation_end"] = observation_end
+    if realtime_start:
+        params["realtime_start"] = realtime_start
+    if realtime_end:
+        params["realtime_end"] = realtime_end
 
     resp = _retry_get(FRED_BASE, params)
     if resp.status_code != 200:
@@ -105,7 +125,11 @@ def fred_observations(
          "value": float(r["value"]) if r["value"] not in (".", "") else float("nan")}
         for r in rows
     ])
-    S00_cache.put("fred", query, df, extra_meta={"endpoint": FRED_BASE, "series_id": series_id})
+    S00_cache.put("fred", query, df, extra_meta={
+        "endpoint": FRED_BASE, "series_id": series_id,
+        "realtime_start": realtime_start, "realtime_end": realtime_end,
+        "vintage_pinned": bool(realtime_start and realtime_end),
+    })
     return df
 
 
@@ -580,9 +604,12 @@ def census_ft900_annual_balance(
     Parameters
     ----------
     partner : Census country code as a 4-digit string with trailing zero
-              (e.g. ``"5700"`` for China, ``"0015"`` reserved for world total).
-              For world total the convention differs; use ``"world"`` and
-              we fall back to FT900 Exhibit 1.
+              (e.g. ``"5700"`` for China, ``"0004"`` for the World total).
+              The World total is published at the same per-country balance
+              page (``balance/c0004.html``) as every other partner, so it is
+              parsed identically. Legacy callers may pass ``"world"``; it is
+              normalized to ``"0004"`` (the shipped data uses the c0004
+              country-balance page, NOT FT900 Exhibit 1).
     start, end : year bounds.
 
     Returns
@@ -595,16 +622,20 @@ def census_ft900_annual_balance(
     The Census per-country pages are HTML tables. If the page layout
     changes, raise ApiUnavailable so the loader degrades cleanly.
     """
+    # World total is Census country code 0004, published at the same
+    # per-country balance page as any partner. Normalize the legacy "world"
+    # alias to "0004" BEFORE the cache key so the source id / page never
+    # falls back to the FT900 Exhibit 1 text file (the shipped XS2301 data is
+    # on c0004; item A1, 2026-07-10).
+    if partner == "world":
+        partner = "0004"
+
     query = {"source": "census_ft900", "partner": partner, "start": start, "end": end}
     cached = S00_cache.get("census_ft900", query, ttl_days=ttl_days)
     if cached is not None:
         return cached
 
-    if partner == "world":
-        # World totals via Exhibit 1; the per-country format does not apply.
-        url = "https://www.census.gov/foreign-trade/statistics/historical/exh1.txt"
-    else:
-        url = f"https://www.census.gov/foreign-trade/balance/c{partner}.html"
+    url = f"https://www.census.gov/foreign-trade/balance/c{partner}.html"
 
     last_exc: Optional[Exception] = None
     for attempt in range(RETRIES):
@@ -621,77 +652,56 @@ def census_ft900_annual_balance(
         raise ApiUnavailable(f"Census FT900 {partner} failed after {RETRIES} retries: {last_exc}")
 
     rows: list[dict] = []
-    if partner == "world":
-        # exh1.txt is whitespace-aligned. Each data line:
-        # YEAR  EXPORTS  IMPORTS  BALANCE  (additional cols vary)
-        from io import StringIO
-        text = resp.text
-        for line in text.splitlines():
-            line = line.strip()
-            if not line or not line[:4].isdigit():
-                continue
-            parts = line.split()
-            try:
-                yr = int(parts[0])
-                if yr < start or yr > end:
+    # Per-country balance page — parse with pd.read_html. This path serves EVERY
+    # partner including the World total (country code 0004): balance/c0004.html
+    # has the same per-country monthly-table layout as any partner page.
+    from io import StringIO
+    try:
+        tables = pd.read_html(StringIO(resp.text))
+    except Exception as exc:
+        raise ApiUnavailable(f"Census FT900 per-country HTML parse failed: {exc}")
+    # Census per-country pages have one big table per year with monthly rows
+    # plus a TOTAL row. We aggregate monthly columns to annual.
+    for tbl in tables:
+        tbl.columns = [str(c).strip() for c in tbl.columns]
+        # Look for a year-indexed totals format. The typical row has
+        # 'Month'='TOTAL' and a YYYY-bearing header somewhere.
+        if "Month" not in tbl.columns:
+            continue
+        # Find totals row
+        mask = tbl["Month"].astype(str).str.upper().str.contains("TOTAL", na=False)
+        tot = tbl[mask]
+        if tot.empty:
+            continue
+        for _, r in tot.iterrows():
+            # Extract year from the "Month" cell value (e.g. "TOTAL 2026").
+            # Census per-country pages embed the year in the TOTAL row label.
+            yr = None
+            exp_ = imp_ = None
+            month_val = str(r.get("Month", ""))
+            for token in month_val.split():
+                if token.isdigit() and len(token) == 4:
+                    yr = int(token)
+                    break
+            # FT900 per-country page typically has Exports/Imports/Balance
+            # columns. We pull whichever variant is present.
+            def _pick(*aliases):
+                for a in aliases:
+                    if a in r and pd.notna(r[a]):
+                        try:
+                            return float(str(r[a]).replace(",", "").replace("$", ""))
+                        except ValueError:
+                            continue
+                return None
+            exp_ = _pick("Exports", "Total Exports", "Exports Value")
+            imp_ = _pick("Imports", "Imports Value", "Customs Import Value")
+            bal_ = _pick("Balance")
+            if yr and yr >= start and yr <= end:
+                if exp_ is None and imp_ is None and bal_ is None:
                     continue
-                # Census exh1.txt convention: cols are Exports, Imports, Balance
-                # in millions USD. Use first 3 numeric columns after year.
-                nums = [float(p.replace(",", "").replace("$", ""))
-                        for p in parts[1:4] if p.replace(",", "").replace("-", "").replace(".", "").isdigit()
-                        or p.startswith("-")]
-                if len(nums) >= 3:
-                    exp_, imp_, bal_ = nums[0], nums[1], nums[2]
-                    rows.append({"year": yr, "exports": exp_, "imports": imp_, "balance": bal_})
-            except (ValueError, IndexError):
-                continue
-    else:
-        # Per-country balance page — parse with pd.read_html
-        from io import StringIO
-        try:
-            tables = pd.read_html(StringIO(resp.text))
-        except Exception as exc:
-            raise ApiUnavailable(f"Census FT900 per-country HTML parse failed: {exc}")
-        # Census per-country pages have one big table per year with monthly rows
-        # plus a TOTAL row. We aggregate monthly columns to annual.
-        for tbl in tables:
-            tbl.columns = [str(c).strip() for c in tbl.columns]
-            # Look for a year-indexed totals format. The typical row has
-            # 'Month'='TOTAL' and a YYYY-bearing header somewhere.
-            if "Month" not in tbl.columns:
-                continue
-            # Find totals row
-            mask = tbl["Month"].astype(str).str.upper().str.contains("TOTAL", na=False)
-            tot = tbl[mask]
-            if tot.empty:
-                continue
-            for _, r in tot.iterrows():
-                # Extract year from a sibling column header containing 4 digits
-                yr = None
-                exp_ = imp_ = None
-                for c in tbl.columns:
-                    if c.isdigit() and len(c) == 4:
-                        yr = int(c)
-                        break
-                # FT900 per-country page typically has Exports/Imports/Balance
-                # columns. We pull whichever variant is present.
-                def _pick(*aliases):
-                    for a in aliases:
-                        if a in r and pd.notna(r[a]):
-                            try:
-                                return float(str(r[a]).replace(",", "").replace("$", ""))
-                            except ValueError:
-                                continue
-                    return None
-                exp_ = _pick("Exports", "Total Exports", "Exports Value")
-                imp_ = _pick("Imports", "Imports Value", "Customs Import Value")
-                bal_ = _pick("Balance")
-                if yr and yr >= start and yr <= end:
-                    if exp_ is None and imp_ is None and bal_ is None:
-                        continue
-                    if bal_ is None and exp_ is not None and imp_ is not None:
-                        bal_ = exp_ - imp_
-                    rows.append({"year": yr, "exports": exp_, "imports": imp_, "balance": bal_})
+                if bal_ is None and exp_ is not None and imp_ is not None:
+                    bal_ = exp_ - imp_
+                rows.append({"year": yr, "exports": exp_, "imports": imp_, "balance": bal_})
 
     if not rows:
         raise ApiUnavailable(f"Census FT900 {partner}: no rows parsed from {url}")

@@ -215,8 +215,10 @@ _STUB_TO_MAPPING: dict[str, T711StubMapping] = {s.stub_label: s for s in _T711_S
 #           reclassification of sub-block 'depositor services' did NOT
 #           change row order — verified via diff of 2011 vs 2014 T7.11
 #           text dumps. The 2018 update inserted ONE new monetary-int
-#           row in financial corporate sub-block, shifting lines >=44
-#           by +1.
+#           row immediately after line 4, shifting EVERY subsequent line
+#           by +1. In the pinned index below only line 4 is unchanged;
+#           all other recipe lines shift +1 — including line 28 -> 29
+#           (NOT just lines >= 44, as an earlier note imprecisely stated).
 #   - 2024: Current as of BEA 2024 Annual Update (Sept 2024).
 #           No structural row shift since 2018; line numbers identical.
 #
@@ -236,9 +238,9 @@ _T711_LINE_INDEX: dict[int, dict[str, int]] = {
         "nonfinancial_business__imputed_interest_received_for_depositor_services": 53,
         "nonfinancial_business__imputed_interest_received_for_other_services": 54,
     },
-    # Post-2018 Comprehensive Update. The +1 shift documented in the BEA
-    # release notes affects all lines in or below the financial-corporate
-    # monetary-interest sub-block (CD2 line 44 -> 45 and onward).
+    # Post-2018 Comprehensive Update. The BEA release notes inserted one new
+    # monetary-interest row immediately after line 4, so every recipe line
+    # EXCEPT line 4 shifts +1 (line 28 -> 29, 44 -> 45, ..., 91 -> 92).
     2018: {
         "domestic_business__financial_corporate__monetary_interest_paid": 4,
         "financial_corporate__monetary_interest_paid_by_banks": 45,

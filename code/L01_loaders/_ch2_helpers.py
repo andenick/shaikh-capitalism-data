@@ -64,19 +64,27 @@ def slice_column(
 
 
 def fred_annual(series_id: str, start: str = "2005-01-01", end: str = "2025-12-31",
-                aggregation_method: str = "avg") -> tuple[pd.DataFrame, bool, str | None]:
+                aggregation_method: str = "avg",
+                realtime: tuple[str | None, str | None] | None = None,
+                ) -> tuple[pd.DataFrame, bool, str | None]:
     """Convenience wrapper for FRED annual fetch with graceful degradation.
 
     Returns (df, ok, error_msg). df has columns [year, value]. ok=False means
     skipped/failed; caller writes no parquet in that case.
+
+    ``realtime`` is the ALFRED ``(realtime_start, realtime_end)`` vintage window
+    resolved by ``utils.vintage_manifest.realtime_window`` (SI-1 pinning). When
+    ``None`` the caller has not routed a pin and the LATEST vintage is fetched.
     """
     from S00_setup import S00_apis, S00_config
     if not S00_config.have_key("FRED_API_KEY"):
         return pd.DataFrame(), False, "FRED_API_KEY not set"
+    rs, re = realtime if realtime else (None, None)
     try:
         df = S00_apis.fred_observations(
             series_id=series_id, frequency="a", aggregation_method=aggregation_method,
             observation_start=start, observation_end=end,
+            realtime_start=rs, realtime_end=re,
         )
     except S00_apis.ApiUnavailable as exc:
         return pd.DataFrame(), False, str(exc)
