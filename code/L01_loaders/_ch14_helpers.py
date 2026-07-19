@@ -13,10 +13,12 @@ Conventions
 - All HP filtering in Chapter 14 uses ``lambda = 100`` (Shaikh's explicit
   Appendix 14.2 p. 893 choice — even for quarterly Fig 14.12, where the
   textbook quarterly value would otherwise be 1600). DO NOT substitute.
-- Productivity is per-FTE per Shaikh's exact formula
-  ``yr = (GDP*100/p)/(FEE/1000)``. Per-hour BLS substitutes (OPHNFB,
-  PRS85006092, OPHPBS, OPHMFG) are REJECTED via a hard concept-policing
-  assertion in any loader that constructs productivity.
+- Productivity is per-FTE-EMPLOYEE per Shaikh's exact formula
+  ``yr = (GDP*100/p)/(FEE/1000)`` where FEE = full-time equivalent employment
+  (NIPA Tables 6.5A-D). Both per-hour BLS substitutes (OPHNFB, PRS85006092,
+  OPHPBS, OPHMFG) AND BEA hours-worked denominators (B4701C0*, e.g.
+  B4701C0A222NBEA, NIPA T6.9) are REJECTED via a hard concept-policing
+  assertion in any loader that constructs productivity (SWEEP-ch1417-01).
 """
 from __future__ import annotations
 
@@ -26,12 +28,38 @@ from typing import Optional
 import numpy as np
 import pandas as pd
 
-# Concept-policing list — kept here so any loader can import the same list
+# Concept-policing list — kept here so any loader can import the same list.
+# These are BLS *per-hour* productivity indices (output-per-hour is a different
+# labor-input concept than Shaikh's real-GDP-per-FTE-employee).
 PER_HOUR_PROHIBITED_FRED_IDS = (
     "OPHNFB",       # Output per hour, nonfarm business (BLS)
     "PRS85006092",  # Nonfarm business sector labor productivity index (BLS)
     "OPHPBS",       # Output per hour, business sector (BLS)
     "OPHMFG",       # Manufacturing output per hour (BLS)
+)
+
+# Hours-worked denominators (BEA NIPA T6.9) that are NOT an employee count.
+# Feeding hours into yr = (GDP*100/p)/(FEE/1000) yields output-per-HOUR growth,
+# not output-per-FTE-EMPLOYEE growth (SWEEP-ch1417-01, remediated 2026-07-01).
+# The `B4701C0` prefix covers B4701C0A222NBEA ("Hours worked by full-time and
+# part-time employees") and its NIPA-6.9 siblings.
+HOURS_WORKED_PROHIBITED_FRED_ID_PREFIXES = (
+    "B4701C0",
+)
+HOURS_WORKED_PROHIBITED_FRED_IDS = (
+    "B4701C0A222NBEA",  # Hours worked by full-time and part-time employees (BEA NIPA T6.9)
+)
+
+# Canonical total-compensation series for the Chapter-14 wage-share numerator.
+# Shaikh's wage share = Compensation of Employees (NIPA T1.10 line 2) / GDP.
+# This is FRED W209RC1 — the SAME series S1403 uses for its quarterly wage share.
+COMPENSATION_T110_LINE2_FRED_ID = "W209RC1"
+
+# Wage-and-salary-only subsets that are ~20% low and must NEVER be used as the
+# wage-share numerator (they exclude employer supplements — pensions, insurance).
+WAGE_SHARE_NUMERATOR_PROHIBITED_FRED_IDS = (
+    "A576RC1",  # Compensation of Employees, Received: Wage & Salary Disbursements (NIPA T2.1)
+    "A576RC1A027NBEA",  # annual variant of the same wage-and-salary-only subset
 )
 
 HP_LAMBDA_CH14 = 100  # Shaikh Appendix 14.2 p. 893; annual AND quarterly
@@ -108,31 +136,99 @@ def hp_filter(series: np.ndarray | pd.Series, lam: float = HP_LAMBDA_CH14) -> np
 
 def assert_no_per_hour_substitution(series_ids: list[str]) -> None:
     """Concept-policing assertion. Raise ValueError if any prohibited per-hour
-    series ID appears in ``series_ids``.
+    OR hours-worked series ID appears in ``series_ids``.
 
-    Shaikh's productivity = real GDP per FTE per Appendix 14.2 p. 892.
-    Substituting BLS per-hour productivity silently breaks his wage-share
-    decomposition wr = w/p, gwsh = wr - yr (Eq. 14.18-14.19).
+    Shaikh's productivity = real GDP per FULL-TIME-EQUIVALENT EMPLOYEE per
+    Appendix 14.2 p. 892 (FEE = full-time equivalent employment from Tables
+    6.5A-D). Two distinct wrong-concept classes are blocked:
+
+    (a) BLS per-hour productivity indices (OPHNFB / PRS85006092 / OPHPBS /
+        OPHMFG) — output-per-hour, a different labor-input concept;
+    (b) BEA hours-worked denominators (B4701C0*, e.g. B4701C0A222NBEA "Hours
+        worked by full-time and part-time employees", NIPA T6.9) — HOURS, not
+        an employee count. Dividing GDP by hours yields output-per-HOUR growth
+        mislabeled per-FTE (the SWEEP-ch1417-01 defect, remediated 2026-07-01).
+
+    Either substitution silently breaks Shaikh's wage-share decomposition
+    wr = w/p, gwsh = wr - yr (Eq. 14.18-14.19).
     """
-    offenders = [sid for sid in series_ids if sid.upper() in {s.upper() for s in PER_HOUR_PROHIBITED_FRED_IDS}]
-    if offenders:
+    upper = [sid.upper() for sid in series_ids]
+    per_hour = {s.upper() for s in PER_HOUR_PROHIBITED_FRED_IDS}
+    hours_exact = {s.upper() for s in HOURS_WORKED_PROHIBITED_FRED_IDS}
+    hours_prefixes = tuple(p.upper() for p in HOURS_WORKED_PROHIBITED_FRED_ID_PREFIXES)
+
+    per_hour_offenders = [sid for sid, u in zip(series_ids, upper) if u in per_hour]
+    if per_hour_offenders:
         raise ValueError(
             "Productivity concept-policing failure: per-hour substitute(s) "
-            f"detected: {offenders}. Shaikh Ch14 productivity is real GDP per "
-            "FTE (Appendix 14.2 p. 892 formula yr = (GDP*100/p)/(FEE/1000)); "
-            "per-hour BLS series are prohibited substitutes."
+            f"detected: {per_hour_offenders}. Shaikh Ch14 productivity is real "
+            "GDP per FTE employee (Appendix 14.2 p. 892 formula "
+            "yr = (GDP*100/p)/(FEE/1000)); per-hour BLS series are prohibited "
+            "substitutes."
+        )
+
+    hours_offenders = [
+        sid for sid, u in zip(series_ids, upper)
+        if u in hours_exact or u.startswith(hours_prefixes)
+    ]
+    if hours_offenders:
+        raise ValueError(
+            "Productivity concept-policing failure: hours-worked denominator(s) "
+            f"detected: {hours_offenders}. Shaikh Ch14 productivity divides real "
+            "GDP by FULL-TIME-EQUIVALENT EMPLOYEES (FEE, NIPA T6.5A-D, a count), "
+            "NOT by hours worked (NIPA T6.9, B4701C0*). Use A4301C0A173NBEA "
+            "(Full-time equivalent employees). Feeding hours yields "
+            "output-per-HOUR growth mislabeled per-FTE (SWEEP-ch1417-01)."
+        )
+
+
+def assert_compensation_is_total(series_id: str) -> None:
+    """Concept-policing assertion for Chapter-14 wage-share numerators.
+
+    Shaikh's wage share (Appendix 14.2 p. 892; NIPA T1.10 line 2) uses TOTAL
+    Compensation of Employees — FRED ``W209RC1`` — which includes wages, salaries
+    AND employer supplements (pension/insurance). The wage-and-salary-disbursements
+    subset (``A576RC1``, NIPA T2.1) omits supplements and understates the wage
+    share by ~20%, producing a spurious downward break at the book->extension
+    splice. Raise ``ValueError`` unless the numerator series is exactly the
+    canonical total-compensation concept, so ``A576RC1`` can never silently
+    return in place of ``W209RC1``.
+    """
+    sid = series_id.upper()
+    if sid in {s.upper() for s in WAGE_SHARE_NUMERATOR_PROHIBITED_FRED_IDS}:
+        raise ValueError(
+            "Wage-share numerator concept-policing failure: wage-and-salary-only "
+            f"substitute detected: {series_id!r}. Shaikh Ch14 wage share is TOTAL "
+            "Compensation of Employees (NIPA T1.10 line 2 = FRED W209RC1); "
+            "A576RC1 (Wage & Salary Disbursements, NIPA T2.1) excludes employer "
+            "supplements and is ~20% low. Use W209RC1 (matches S1403)."
+        )
+    if sid != COMPENSATION_T110_LINE2_FRED_ID:
+        raise ValueError(
+            "Wage-share numerator concept-policing failure: expected the canonical "
+            f"total-compensation series {COMPENSATION_T110_LINE2_FRED_ID!r} (NIPA "
+            f"T1.10 line 2) but got {series_id!r}. Any substitution must be "
+            "justified in the EPR and this guard updated deliberately."
         )
 
 
 def fred_annual(series_id: str, *, start: str = "1947-01-01", end: str = "2025-12-31",
-                aggregation_method: str = "avg") -> pd.DataFrame:
-    """Fetch a FRED series at annual frequency. Returns DataFrame[year, value]."""
+                aggregation_method: str = "avg",
+                realtime: tuple[str | None, str | None] | None = None) -> pd.DataFrame:
+    """Fetch a FRED series at annual frequency. Returns DataFrame[year, value].
+
+    ``realtime`` is the ALFRED ``(realtime_start, realtime_end)`` vintage window
+    resolved by ``utils.vintage_manifest.realtime_window`` (SI-1 pinning). When
+    ``None`` the loader has not routed a pin and the LATEST vintage is fetched.
+    """
     from S00_setup import S00_apis, S00_config
     if not S00_config.have_key("FRED_API_KEY"):
         raise S00_apis.ApiUnavailable("FRED_API_KEY not set")
+    rs, re = realtime if realtime else (None, None)
     df = S00_apis.fred_observations(
         series_id=series_id, frequency="a", aggregation_method=aggregation_method,
         observation_start=start, observation_end=end,
+        realtime_start=rs, realtime_end=re,
     )
     df = df.copy()
     df["year"] = df["date"].dt.year.astype(int)
@@ -140,15 +236,18 @@ def fred_annual(series_id: str, *, start: str = "1947-01-01", end: str = "2025-1
 
 
 def fred_quarterly(series_id: str, *, start: str = "1947-01-01", end: str = "2025-12-31",
-                   aggregation_method: str = "avg") -> pd.DataFrame:
+                   aggregation_method: str = "avg",
+                   realtime: tuple[str | None, str | None] | None = None) -> pd.DataFrame:
     """Fetch a FRED series at quarterly frequency. Returns DataFrame[date, value,
-    year, quarter]."""
+    year, quarter]. ``realtime`` = ALFRED vintage window (SI-1 pinning)."""
     from S00_setup import S00_apis, S00_config
     if not S00_config.have_key("FRED_API_KEY"):
         raise S00_apis.ApiUnavailable("FRED_API_KEY not set")
+    rs, re = realtime if realtime else (None, None)
     df = S00_apis.fred_observations(
         series_id=series_id, frequency="q", aggregation_method=aggregation_method,
         observation_start=start, observation_end=end,
+        realtime_start=rs, realtime_end=re,
     )
     df = df.copy()
     df["year"] = df["date"].dt.year.astype(int)
@@ -158,18 +257,22 @@ def fred_quarterly(series_id: str, *, start: str = "1947-01-01", end: str = "202
 
 def fred_monthly_to_quarterly(series_id: str, *, start: str = "1947-01-01",
                               end: str = "2025-12-31",
-                              aggregation_method: str = "avg") -> pd.DataFrame:
+                              aggregation_method: str = "avg",
+                              realtime: tuple[str | None, str | None] | None = None) -> pd.DataFrame:
     """Fetch a FRED monthly series and aggregate to quarterly means.
 
     Used by S1403 quarterly intensity construction per Phase 4 Q1 resolution
-    (aggregate monthly UNRATE/UEMPMEAN to quarterly means).
+    (aggregate monthly UNRATE/UEMPMEAN to quarterly means). ``realtime`` =
+    ALFRED vintage window (SI-1 pinning).
     """
     from S00_setup import S00_apis, S00_config
     if not S00_config.have_key("FRED_API_KEY"):
         raise S00_apis.ApiUnavailable("FRED_API_KEY not set")
+    rs, re = realtime if realtime else (None, None)
     df = S00_apis.fred_observations(
         series_id=series_id, frequency="m", aggregation_method=aggregation_method,
         observation_start=start, observation_end=end,
+        realtime_start=rs, realtime_end=re,
     )
     df = df.copy()
     df["year"] = df["date"].dt.year.astype(int)

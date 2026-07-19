@@ -37,11 +37,18 @@ def validate_against_panel(
     tolerance_pct: float,
     is_deviation: bool = False,
     salter_table: bool = False,
+    column_relabel: dict | None = None,
 ) -> dict:
     """Compare processed parquet to xlsx by (year, industry) key.
 
     is_deviation: read *_Deviation/*_Dev columns instead of level columns
     salter_table: special handling for Salter cross-section tables
+    column_relabel: optional {old_col: new_col} applied to the TRUTH xlsx columns
+        before building the (year, industry) key. Used by S801 (F-T2-01) where the
+        frozen digitized xlsx has the two industry columns transposed vs the source
+        figure; the loader corrects the labels, so the truth must be relabeled the
+        same way for the round-trip to certify the corrected mapping. Default None =
+        no change (every other ch7 validator is byte-identical in behavior).
     """
     if not processed_parquet.exists():
         row = {"status": "FAIL", "error": f"processed missing: {processed_parquet}",
@@ -60,6 +67,9 @@ def validate_against_panel(
 
     truth = pd.read_excel(chopped_xlsx, header=1)
     truth.columns = [str(c).strip() for c in truth.columns]
+    if column_relabel:
+        # Correct a transposed-label source (F-T2-01, S801) before keying.
+        truth = truth.rename(columns=column_relabel)
     truth = truth.dropna(subset=["Year"])
     truth["Year"] = pd.to_numeric(truth["Year"], errors="coerce")
     truth = truth.dropna(subset=["Year"]).astype({"Year": int})

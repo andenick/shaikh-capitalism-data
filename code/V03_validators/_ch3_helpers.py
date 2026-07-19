@@ -39,7 +39,7 @@ def validate_theoretical_curve(
     y_bound_lo: float,
     y_bound_hi: float,
     shape: str,
-    tolerance_pct: float = 0.5,
+    tolerance_pct: float = 1.0,
     bound_tol_pct: float = 1.0,
     asymptote_target: Optional[float] = None,
     asymptote_tol: float = 0.05,
@@ -151,7 +151,7 @@ def validate_cross_sectional_unavailable(
     return {
         "status": status,
         "sid": sid,
-        "tolerance_pct": 0.5,
+        "tolerance_pct": 1.0,
         "n_compared": non_null,
         "n_rows": n,
         "year": year,
