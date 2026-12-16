@@ -3,11 +3,17 @@ title: "RSCD: Replication and Extension of Shaikh (2016) Capitalism: Competition
 message: "If you use this dataset or code, please cite both this work and Shaikh (2016)."
 type: dataset
 authors:
-  - name: "Arcanum Research"
-version: 0.1.0-pre
-date-released: 2026-05-18
-license: MIT
-license-url: https://opensource.org/licenses/MIT
+  - family-names: Anderson
+    given-names: Nicholas
+    website: "https://www.nickanderson.us/"
+repository-code: "https://github.com/andenick/shaikh-capitalism-data"
+version: "1.6.1"
+date-released: "2026-07-19"
+license: [MIT, CC-BY-4.0]
+abstract: >-
+  Replication and extension of the empirical series in Anwar Shaikh's
+  Capitalism. The code is licensed under MIT and the data under CC BY 4.0.
+  See LICENSE for attribution requirements.
 keywords:
   - political economy
   - classical economics
