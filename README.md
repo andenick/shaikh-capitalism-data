@@ -3,15 +3,18 @@
 [![Replicator Check](https://github.com/andenick/shaikh-capitalism-data/actions/workflows/replicator_check.yml/badge.svg)](https://github.com/andenick/shaikh-capitalism-data/actions/workflows/replicator_check.yml)
 [![License: MIT](https://img.shields.io/badge/Code-MIT-blue.svg)](LICENSE)
 [![License: CC BY 4.0](https://img.shields.io/badge/Data-CC--BY--4.0-orange.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/Version-v1.4-green.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/Release-v1.6.1-green.svg)](https://github.com/andenick/shaikh-capitalism-data/releases/tag/v1.6.1)
 
 Open replication and 1860–2025 extension of the empirical material in:
 
 > Shaikh, Anwar (2016). *Capitalism: Competition, Conflict, Crises.* Oxford University Press.
 
-**118 series** across 17 chapters, 5 external studies, and 9 analytical
-constructs. 116 producible chopped CSVs; the remaining 2 are formally classified
-`data_unavailable` (S703, S704 - see VALIDATION_REPORT.json).
+The [series registry](series_registry.json) lists **118 series**. Of these,
+110 come from 15 numbered chapters of the book. The other eight come from
+four related studies, grouped under chapter 0 in the registry.
+
+The [chopped directory](chopped/) contains 116 CSV files. The registry marks
+S703 and S704 as unavailable.
 
 ## What's here
 
@@ -108,11 +111,13 @@ See **[INSTALL.md](INSTALL.md)** for detailed environment setup,
 | Series producing chopped output | 116 |
 | Series data_unavailable | 2 (S703, S704) |
 | Verbatim Shaikh quotes in research/ | 118/118 |
-| Chapter adequacy gate PASS | 17/17 |
+| Numbered chapters represented in the series registry | 15 |
 | Mean validation MAE (face-value match) | < 1.5% |
 | Visualization QA score | 11/11 PASS (+ 1 N/A) |
 
 ## Citation
+
+The citation below refers to the [v1.6.1 release](https://github.com/andenick/shaikh-capitalism-data/releases/tag/v1.6.1). The counts above describe this checkout.
 
 ```bibtex
 @misc{anderson2026rscd,
@@ -121,7 +126,7 @@ See **[INSTALL.md](INSTALL.md)** for detailed environment setup,
             ``Capitalism: Competition, Conflict, Crises''},
   year   = {2026},
   url    = {https://github.com/andenick/shaikh-capitalism-data},
-  version = {1.0}
+  version = {1.6.1}
 }
 
 @book{shaikh2016capitalism,
@@ -141,7 +146,7 @@ See [LICENSE](LICENSE).
 
 ## Predecessor projects
 
-This is the v1.0 rebuild on the Anu Framework v12.0. Earlier prototypes:
+Two earlier versions preceded this replication package.
 - **Capitalism Data (CD)** — 105 series, Anu v4.x, frozen 2025
 - **Capitalism Data v2 (CD2)** — 114 series, Anu v6.0, frozen 2026-04
 
