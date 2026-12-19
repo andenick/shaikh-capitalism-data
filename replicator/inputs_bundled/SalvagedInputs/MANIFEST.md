@@ -8,7 +8,7 @@ Frozen legacy lives at `Inputs/Capitalism Data/` and `Inputs/CD2/` (write-denied
 Active pipeline reads from this `SalvagedInputs/` tree only — never directly
 from `Inputs/`.
 
-**Location note**: Per RMWND convention this should be at `Inputs/Salvaged/`,
+**Location note**: Per the sibling-project convention this should be at `Inputs/Salvaged/`,
 but the project-wide `Write(Inputs/**)` deny rule in `.claude/settings.json`
 forces it to live at the root as `SalvagedInputs/`. Functionally identical.
 

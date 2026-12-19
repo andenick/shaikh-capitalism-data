@@ -9,7 +9,7 @@ _Mode: cold-start | Started: 2026-05-18T12:00:00+00:00_
 ## Stage 0 — Initialization (manual scaffold)
 
 `anu-build` skill is not loaded in this session, so Stage 0 artifacts are
-hand-built following the RMWND v12.0 template exactly:
+hand-built following the sibling-project v12.0 template exactly:
 
 - `Technical/PIPELINE_STATE.json` seeded with 9 stages, all `not_started`
   except Stage 0 marked `in_progress`
@@ -30,7 +30,7 @@ Series count: `0` (registry not yet authored — Phase 2 work).
 ## Phase 0.B — Salvage Staging Begins
 
 `SalvagedInputs/` created at RSCD root (sibling of Inputs/Technical/Outputs/).
-Diverges from RMWND's `Inputs/Salvaged/` because `Write(Inputs/**)` is
+Diverges from the sibling template's `Inputs/Salvaged/` because `Write(Inputs/**)` is
 deny-listed project-wide. Documented in INPUTS_README.md.
 
 Subdirectories: `book_data/`, `extension_benchmarks/`, `methodology_decisions/`,
@@ -85,7 +85,7 @@ Hand-authored (anu-build skill not loaded). Created:
   `ANU_BUILD_MANIFEST.json`, `SUBSERIES_PLAN.json`
 - `ANU_LEDGER.json` empty stub
 - `PROGRESS_LOG.md` session 1 entry
-- `Projects/RSCD/README.md` and `Projects/RSCD/INPUTS_README.md`
+- the project `README.md` and `INPUTS_README.md`
 
 ### [phase2-taxonomy-0006] — 2026-05-18T13:25:00+00:00
 

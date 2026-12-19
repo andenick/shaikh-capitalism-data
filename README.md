@@ -69,11 +69,25 @@ Publish/
     └── VIZ_QUALITY_REPORT.json
 ```
 
+## Setup
+
+Everything below runs from `shaikh-capitalism-data`, the folder you cloned.
+
+1. Install the dependencies: `pip install -r requirements.txt`
+2. Create your settings file: copy `.env.example` to `.env` and set each variable. Every variable is
+   optional for the key-free gate; `FRED_API_KEY` and `BEA_API_KEY` are needed for a live re-fetch.
+3. Check the setup: `python scripts/check_setup.py` prints `OK` or `MISSING <name>: <how to fix>` for
+   each item and exits 1 if a required one is missing.
+4. First run: `python anu/scripts/V01_validate.py` (see Quickstart below).
+
+Paths: root locations resolve in `paths.py` (command-line option, environment variable, `.env`,
+`portable_paths.toml`, then a default inside the repository).
+
 ## Quickstart
 
 ```bash
 git clone https://github.com/andenick/shaikh-capitalism-data.git
-cd rscd
+cd shaikh-capitalism-data
 python -m venv .venv && .venv/Scripts/activate
 pip install -r requirements.txt
 

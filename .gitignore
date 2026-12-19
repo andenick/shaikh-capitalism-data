@@ -30,3 +30,8 @@ replicator/workdir/
 # Temp + Handoffs (local-only)
 Technical/tmp/
 Technical/Handoffs/
+
+# Generated state and logs (rewritten by the build; hold local paths)
+PIPELINE_STATE.json
+Build/STEP_LOG.jsonl
+.env

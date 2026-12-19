@@ -195,9 +195,10 @@ def main() -> int:
 
     text = json.dumps(registry, indent=1, ensure_ascii=False)
     # Defense-in-depth: no workspace paths may ship in the generated registry.
-    for token in ("D:\\\\", "D:/", "/Arcanum/", "\\\\Arcanum", "<local-path>"):
-        if token in text:
-            raise SystemExit(f"workspace path token leaked into registry: {token!r}")
+    # Generic shapes only: a drive-letter path (either slash style, JSON-escaped or not).
+    leak = re.search(r"\b[A-Za-z]:(?:\\\\|\\|/)", text)
+    if leak:
+        raise SystemExit(f"drive-letter path leaked into registry: {leak.group(0)!r}")
 
     _common.ANU_REGISTRY.write_text(text + "\n", encoding="utf-8")
     print(f"wrote anu/series_registry.json: {len(out_series)} series, "

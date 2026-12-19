@@ -64,5 +64,5 @@ The pipeline uses absolute paths via `Technical/code/utils/paths.py`
 - `Inputs/Capitalism Data/Outputs/ShinyApp/data/ShaikhAbsorbed/hdarp_v4/`
   — 16 per-chapter HDARP JSONs (not yet salvaged; lazy access via path
   abstraction)
-- `<workspace>/Knowledge_Base/CD2/HDARP_Integration/` — mostly empty
+- the CD2 `HDARP_Integration/` folder of the knowledge base — mostly empty
   (CD2's HDARP integration was started but not completed); do not rely on

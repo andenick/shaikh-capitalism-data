@@ -1,0 +1,26 @@
+# Gitleaks config. Extends the default ruleset with a recorded allowlist for verified false positives.
+# Reviewed 2026-12-19; review by 2027-06-30.
+#
+# The generic-api-key rule matches the field names "api", "api_indicator" and "country_key", and a KeyError message in a build log, in older
+# commits of the files listed here. Their values are public statistical-agency indicator codes and
+# series identifiers, not credentials, and the line in the DPR note is a script name. The allowlist applies
+# only to that rule, only in those files, and only when the line has one of those field names.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Verified false positives: indicator codes and series identifiers in data catalogues and logs"
+condition = "AND"
+targetRules = ["generic-api-key"]
+paths = [
+  '''(^|/)series_registry\.json$''',
+  '''(^|/)_imf_ifs_resolver\.py$''',
+  '''(^|/)STEP_LOG\.jsonl$''',
+  '''(^|/)D05_census_ft900_dpr\.md$''',
+]
+regexTarget = "line"
+regexes = [
+  '''"(api|api_indicator|country_key)"\s*:\s*"''',
+  '''S00_apis\.py: census_ft900''',
+  '''KeyError: .''',
+]

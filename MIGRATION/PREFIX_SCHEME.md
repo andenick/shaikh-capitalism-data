@@ -1,7 +1,7 @@
 # Series ID Prefix Scheme
 
 **Project**: RSCD — Shaikh (2016) Replication
-**Convention**: Anu Framework v12.0, RMWND-compatible
+**Convention**: Anu Framework v12.0, compatible with the sibling-project template
 
 This document is the binding spec for series identifiers. Every series in
 `series_registry.json` MUST follow exactly one of the three patterns below.
@@ -47,7 +47,7 @@ Validators reject any ID that does not match.
 | `22` | Shaikh & Jacobo (2020) — Economic Arbitrage and the Econophysics of Income Inequality | **IN SCOPE** |
 | `23` | Weber & Shaikh (2020) — The U.S.-China trade imbalance and the theory of free trade | **IN SCOPE** |
 
-**Why codes 20+ instead of 10–17**: chapter numbers in the S prefix go up to 17 (`S1701`, `S1702`, `S1703` are Ch17 series). Reusing codes 10–17 for ES groups would visually collide (`ES1701` vs `S1701` — different prefixes but same trailing digits). Using ES codes ≥20 makes the two prefix families unambiguous at a glance. This diverges from RMWND's convention (RMWND uses ES10–17) but matches RSCD's chapter-encoded S scheme better.
+**Why codes 20+ instead of 10–17**: chapter numbers in the S prefix go up to 17 (`S1701`, `S1702`, `S1703` are Ch17 series). Reusing codes 10–17 for ES groups would visually collide (`ES1701` vs `S1701` — different prefixes but same trailing digits). Using ES codes ≥20 makes the two prefix families unambiguous at a glance. This diverges from the sibling template's convention (it uses ES10–17) but matches RSCD's chapter-encoded S scheme better.
 
 **Examples**:
 - `ES1301` — Shaikh 2020 Sraffa prices, series 01
@@ -73,7 +73,7 @@ Validators reject any ID that does not match.
 
 The following IDs are explicitly invalid:
 - Flat `S001–S999` (no chapter encoded) — CD/CD2 convention, **not** RSCD
-- `T###` or `N###` — RMWND's pre-migration ST2 convention
+- `T###` or `N###` — the sibling template's pre-migration ST2 convention
 - IDs containing spaces, lowercase letters, or hyphens
 - Leading zeros that would produce ambiguous chapter numbers (e.g., `S0201` is invalid; chapter 2 series 01 is `S201`)
 

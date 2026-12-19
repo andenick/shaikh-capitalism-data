@@ -45,8 +45,6 @@ def main():
                 "isbn": "978-0-19-539066-4",
             },
             "author": {"first_name": "Nicholas", "last_name": "Anderson"},
-            "institution": "The New School for Social Research",
-            "email": "ibeforeena@gmail.com",
             "license": "CC-BY-4.0 (data); MIT (code, see project LICENSE)",
         },
         "prefix_scheme": {

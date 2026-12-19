@@ -43,8 +43,6 @@ README.txt                         This file
 CONTACT
 -------
 Nicholas Anderson
-The New School for Social Research
-ibeforeena@gmail.com
 
 
 LICENSE

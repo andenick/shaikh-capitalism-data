@@ -15,7 +15,7 @@ v1.0 ships with:
 - 3 additional Ch7 series (S709–S711) — see decision 0004
 - ~N ES series across 4 Shaikh-adjacent 2020 papers (group codes 20–23)
 
-ES group code assignments (codes 20+ instead of RMWND's 10–17 to avoid visual collision with chapter numbers in S{chapter}{seq}):
+ES group code assignments (codes 20+ instead of the sibling template's 10–17 to avoid visual collision with chapter numbers in S{chapter}{seq}):
 
 | Group | Paper | PDF |
 |---|---|---|

@@ -1,0 +1,1539 @@
+# Recorded exemptions for the Portable Paths checker. Public terms only; every entry carries a pattern
+# limited to the public terms found in that folder or file. Terms that need an owner decision are
+# listed at the end with the action required.
+
+[[allow]]
+path = ".env.example"
+class = "private-name"
+pattern = '[R]SCD'
+reason = "The repository's own project abbreviation; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = ".env.example"
+class = "private-name"
+pattern = '[R]SCD'
+reason = "The repository's own abbreviation in report titles, schema versions, variable names and file names; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = ".github/workflows/*"
+class = "private-name"
+pattern = '[R]SCD'
+reason = "The repository's own project abbreviation; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "Build/*"
+class = "private-name"
+pattern = '[R]SCD'
+reason = "The repository's own project abbreviation; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "Build/*"
+class = "private-name"
+pattern = '[C]D2'
+reason = "Predecessor dataset versions named in the readme, migration crosswalks, loaders and series notes; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "Build/*"
+class = "private-name"
+pattern = '[S]haikhChoppedTables'
+reason = "Bundled input folder holding published tables; part of the data layout of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "Build/*"
+class = "private-name"
+pattern = '[R]SCD|[r]scd'
+reason = "The repository's own abbreviation in report titles, schema versions, variable names and file names; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "CHANGELOG.md"
+class = "private-name"
+pattern = '[R]SCD'
+reason = "The repository's own project abbreviation; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "CITATION.cff"
+class = "private-name"
+pattern = '[N]icholas'
+reason = "Author name in citation, license and metadata; allowed in public repositories by the author identity policy"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "CITATION.cff"
+class = "private-name"
+pattern = '[A]nderson'
+reason = "Author name in citation, license and metadata; allowed in public repositories by the author identity policy"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "CITATION.cff"
+class = "private-name"
+pattern = '[n]ickanderson\.us'
+reason = "Author personal-site link; allowed in public repositories by the author identity policy"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "CITATION.cff"
+class = "private-name"
+pattern = '[R]SCD'
+reason = "The repository's own project abbreviation; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "INSTALL.md"
+class = "private-name"
+pattern = '[R]SCD'
+reason = "The repository's own project abbreviation; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "INSTALL.md"
+class = "private-name"
+pattern = '[R]SCD|[r]scd'
+reason = "The repository's own abbreviation in report titles, schema versions, variable names and file names; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "LICENSE"
+class = "private-name"
+pattern = '[N]icholas'
+reason = "Author name in citation, license and metadata; allowed in public repositories by the author identity policy"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "LICENSE"
+class = "private-name"
+pattern = '[A]nderson'
+reason = "Author name in citation, license and metadata; allowed in public repositories by the author identity policy"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "LICENSE"
+class = "private-name"
+pattern = '[R]SCD'
+reason = "The repository's own project abbreviation; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "MIGRATION/*"
+class = "private-name"
+pattern = '[R]SCD'
+reason = "The repository's own project abbreviation; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "MIGRATION/*"
+class = "private-name"
+pattern = '[C]D2'
+reason = "Predecessor dataset versions named in the readme, migration crosswalks, loaders and series notes; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "MIGRATION/*"
+class = "private-name"
+pattern = '[R]SCD|[r]scd'
+reason = "The repository's own abbreviation in report titles, schema versions, variable names and file names; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "README.md"
+class = "private-name"
+pattern = '[N]icholas'
+reason = "Author name in citation, license and metadata; allowed in public repositories by the author identity policy"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "README.md"
+class = "private-name"
+pattern = '[A]nderson'
+reason = "Author name in citation, license and metadata; allowed in public repositories by the author identity policy"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "README.md"
+class = "private-name"
+pattern = '[R]SCD'
+reason = "The repository's own project abbreviation; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "README.md"
+class = "private-name"
+pattern = '[C]D2'
+reason = "Predecessor dataset versions named in the readme, migration crosswalks, loaders and series notes; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "README.md"
+class = "private-name"
+pattern = '[R]SCD|[r]scd'
+reason = "The repository's own abbreviation in report titles, schema versions, variable names and file names; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "RELEASE_NOTES_v1.0.md"
+class = "private-name"
+pattern = '[A]nderson'
+reason = "Author name in citation, license and metadata; allowed in public repositories by the author identity policy"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "RELEASE_NOTES_v1.0.md"
+class = "private-name"
+pattern = '[R]SCD'
+reason = "The repository's own project abbreviation; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "RELEASE_NOTES_v1.0.md"
+class = "private-name"
+pattern = '[C]D2'
+reason = "Predecessor dataset versions named in the readme, migration crosswalks, loaders and series notes; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "RELEASE_NOTES_v1.0.md"
+class = "private-name"
+pattern = '[R]SCD'
+reason = "The repository's own abbreviation in report titles, schema versions, variable names and file names; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "REPLICATION_TEST.md"
+class = "private-name"
+pattern = '[R]SCD'
+reason = "The repository's own project abbreviation; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "REPLICATION_TEST.md"
+class = "private-name"
+pattern = '[R]SCD'
+reason = "The repository's own abbreviation in report titles, schema versions, variable names and file names; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "REVIEW_v1.0.md"
+class = "private-name"
+pattern = '[R]SCD'
+reason = "The repository's own project abbreviation; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "REVIEW_v1.0.md"
+class = "private-name"
+pattern = '[C]D2'
+reason = "Predecessor dataset versions named in the readme, migration crosswalks, loaders and series notes; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "REVIEW_v1.0.md"
+class = "private-name"
+pattern = '[S]haikhChoppedTables'
+reason = "Bundled input folder holding published tables; part of the data layout of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "REVIEW_v1.0.md"
+class = "private-name"
+pattern = '[R]SCD'
+reason = "The repository's own abbreviation in report titles, schema versions, variable names and file names; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "SUBSOURCE_METADATA.json"
+class = "private-name"
+pattern = '[R]obert'
+reason = "Authors and data providers named in metadata and documents; unrelated people and public sources"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "SUBSOURCE_METADATA.json"
+class = "private-name"
+pattern = '[R]SCD'
+reason = "The repository's own project abbreviation; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "SUBSOURCE_METADATA.json"
+class = "private-name"
+pattern = '[C]D2'
+reason = "Predecessor dataset versions named in the readme, migration crosswalks, loaders and series notes; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "SUBSOURCE_METADATA.json"
+class = "private-name"
+pattern = '[N]ew\ School'
+reason = "Bibliographic mention of a third-party working paper or dissertation as a data source; public citation"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "SUBSOURCE_METADATA.json"
+class = "private-name"
+pattern = '[N]SSR'
+reason = "Unpublished third-party working paper named as a data source; public citation"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "SUBSOURCE_METADATA.json"
+class = "private-name"
+pattern = '[S]haikhChoppedTables'
+reason = "Bundled input folder holding published tables; part of the data layout of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "SUBSOURCE_METADATA.json"
+class = "private-name"
+pattern = '[r]scd'
+reason = "The repository's own abbreviation in report titles, schema versions, variable names and file names; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "VALIDATION_REPORT.json"
+class = "private-name"
+pattern = '[C]D2'
+reason = "Predecessor dataset versions named in the readme, migration crosswalks, loaders and series notes; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "anu/*"
+class = "private-name"
+pattern = '[R]obert'
+reason = "Authors and data providers named in metadata and documents; unrelated people and public sources"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "anu/*"
+class = "private-name"
+pattern = '[R]SCD'
+reason = "The repository's own project abbreviation; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "anu/*"
+class = "private-name"
+pattern = '[C]D2'
+reason = "Predecessor dataset versions named in the readme, migration crosswalks, loaders and series notes; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "anu/dpr/*"
+class = "private-name"
+pattern = '[R]obert'
+reason = "Authors and data providers named in metadata and documents; unrelated people and public sources"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "anu/scripts/*"
+class = "private-name"
+pattern = '[R]obert'
+reason = "Authors and data providers named in metadata and documents; unrelated people and public sources"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "code/*"
+class = "private-name"
+pattern = '[R]SCD'
+reason = "The repository's own project abbreviation; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "code/*"
+class = "private-name"
+pattern = '[S]haikhChoppedTables'
+reason = "Bundled input folder holding published tables; part of the data layout of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "code/*"
+class = "private-name"
+pattern = '[R]SCD|[r]scd'
+reason = "The repository's own abbreviation in report titles, schema versions, variable names and file names; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "code/L01_loaders/*"
+class = "private-name"
+pattern = '[V]olcker'
+reason = "Historical economic-episode label in series code, notes and logs; a public subject"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "code/L01_loaders/*"
+class = "private-name"
+pattern = '[R]SCD'
+reason = "The repository's own project abbreviation; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "code/L01_loaders/*"
+class = "private-name"
+pattern = '[C]D2'
+reason = "Predecessor dataset versions named in the readme, migration crosswalks, loaders and series notes; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "code/L01_loaders/*"
+class = "private-name"
+pattern = '[N]SSR'
+reason = "Unpublished third-party working paper named as a data source; public citation"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "code/L01_loaders/*"
+class = "private-name"
+pattern = '[S]haikhChoppedTables'
+reason = "Bundled input folder holding published tables; part of the data layout of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "code/P02_processors/*"
+class = "private-name"
+pattern = '[V]olcker'
+reason = "Historical economic-episode label in series code, notes and logs; a public subject"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "code/P02_processors/*"
+class = "private-name"
+pattern = '[C]D2'
+reason = "Predecessor dataset versions named in the readme, migration crosswalks, loaders and series notes; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "code/S00_setup/*"
+class = "private-name"
+pattern = '[R]obert'
+reason = "Authors and data providers named in metadata and documents; unrelated people and public sources"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "code/S00_setup/*"
+class = "private-name"
+pattern = '[R]SCD'
+reason = "The repository's own project abbreviation; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "code/V03_validators/*"
+class = "private-name"
+pattern = '[R]SCD'
+reason = "The repository's own project abbreviation; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "code/V03_validators/*"
+class = "private-name"
+pattern = '[C]D2'
+reason = "Predecessor dataset versions named in the readme, migration crosswalks, loaders and series notes; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "code/V03_validators/*"
+class = "private-name"
+pattern = '[S]haikhChoppedTables'
+reason = "Bundled input folder holding published tables; part of the data layout of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "code/loaders/*"
+class = "private-name"
+pattern = '[R]SCD'
+reason = "The repository's own project abbreviation; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "code/utils/*"
+class = "private-name"
+pattern = '[N]icholas'
+reason = "Author name in citation, license and metadata; allowed in public repositories by the author identity policy"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "code/utils/*"
+class = "private-name"
+pattern = '[A]nderson'
+reason = "Author name in citation, license and metadata; allowed in public repositories by the author identity policy"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "code/utils/*"
+class = "private-name"
+pattern = '[R]obert'
+reason = "Authors and data providers named in metadata and documents; unrelated people and public sources"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "code/utils/*"
+class = "private-name"
+pattern = '[R]SCD'
+reason = "The repository's own project abbreviation; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "code/utils/*"
+class = "private-name"
+pattern = '[C]D2'
+reason = "Predecessor dataset versions named in the readme, migration crosswalks, loaders and series notes; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "code/utils/*"
+class = "private-name"
+pattern = '[N]ew\ School'
+reason = "Bibliographic mention of a third-party working paper or dissertation as a data source; public citation"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "code/utils/*"
+class = "private-name"
+pattern = '[N]SSR'
+reason = "Unpublished third-party working paper named as a data source; public citation"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "code/utils/*"
+class = "private-name"
+pattern = '[S]haikhAbsorbed|[S]haikhChoppedTables'
+reason = "Bundled input folder holding published tables; part of the data layout of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "code/utils/*"
+class = "private-name"
+pattern = '[R]SCD|[r]scd'
+reason = "The repository's own abbreviation in report titles, schema versions, variable names and file names; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "docs/*"
+class = "private-name"
+pattern = '[R]SCD'
+reason = "The repository's own project abbreviation; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "docs/*"
+class = "private-name"
+pattern = '[C]D2'
+reason = "Predecessor dataset versions named in the readme, migration crosswalks, loaders and series notes; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "docs/*"
+class = "private-name"
+pattern = '[S]haikhChoppedTables'
+reason = "Bundled input folder holding published tables; part of the data layout of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "docs/*"
+class = "private-name"
+pattern = '[R]SCD|[r]scd'
+reason = "The repository's own abbreviation in report titles, schema versions, variable names and file names; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "docs/chapters/*"
+class = "private-name"
+pattern = '[R]obert'
+reason = "Authors and data providers named in metadata and documents; unrelated people and public sources"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "docs/chapters/*"
+class = "private-name"
+pattern = '[V]olcker'
+reason = "Historical economic-episode label in series code, notes and logs; a public subject"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "docs/chapters/*"
+class = "private-name"
+pattern = '[R]SCD'
+reason = "The repository's own project abbreviation; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "docs/chapters/*"
+class = "private-name"
+pattern = '[C]D2'
+reason = "Predecessor dataset versions named in the readme, migration crosswalks, loaders and series notes; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "docs/chapters/*"
+class = "private-name"
+pattern = '[N]ew\ School'
+reason = "Bibliographic mention of a third-party working paper or dissertation as a data source; public citation"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "docs/chapters/*"
+class = "private-name"
+pattern = '[N]SSR'
+reason = "Unpublished third-party working paper named as a data source; public citation"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "docs/chapters/*"
+class = "private-name"
+pattern = '[S]haikhAbsorbed|[S]haikhChoppedTables'
+reason = "Bundled input folder holding published tables; part of the data layout of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "docs/chapters/*"
+class = "private-name"
+pattern = '[C]apitalismData|[R]SCD|[r]scd'
+reason = "The repository's own abbreviation in report titles, schema versions, variable names and file names; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "docs/decisions/*"
+class = "private-name"
+pattern = '[R]SCD'
+reason = "The repository's own project abbreviation; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "docs/decisions/*"
+class = "private-name"
+pattern = '[C]D2'
+reason = "Predecessor dataset versions named in the readme, migration crosswalks, loaders and series notes; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "docs/decisions/*"
+class = "private-name"
+pattern = '[R]SCD'
+reason = "The repository's own abbreviation in report titles, schema versions, variable names and file names; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "docs/methodology/*"
+class = "private-name"
+pattern = '[R]SCD'
+reason = "The repository's own project abbreviation; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "docs/methodology/*"
+class = "private-name"
+pattern = '[C]D2'
+reason = "Predecessor dataset versions named in the readme, migration crosswalks, loaders and series notes; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "docs/series/*"
+class = "private-name"
+pattern = '[N]icholas'
+reason = "Author name in citation, license and metadata; allowed in public repositories by the author identity policy"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "docs/series/*"
+class = "private-name"
+pattern = '[R]obert'
+reason = "Authors and data providers named in metadata and documents; unrelated people and public sources"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "docs/series/*"
+class = "private-name"
+pattern = '[V]olcker'
+reason = "Historical economic-episode label in series code, notes and logs; a public subject"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "docs/series/*"
+class = "private-name"
+pattern = '[R]SCD'
+reason = "The repository's own project abbreviation; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "docs/series/*"
+class = "private-name"
+pattern = '[C]D2'
+reason = "Predecessor dataset versions named in the readme, migration crosswalks, loaders and series notes; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "docs/series/*"
+class = "private-name"
+pattern = '[N]ew\ School'
+reason = "Bibliographic mention of a third-party working paper or dissertation as a data source; public citation"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "docs/series/*"
+class = "private-name"
+pattern = '[N]SSR'
+reason = "Unpublished third-party working paper named as a data source; public citation"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "docs/series/*"
+class = "private-name"
+pattern = '[S]haikhChoppedTables'
+reason = "Bundled input folder holding published tables; part of the data layout of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "docs/series/*"
+class = "private-name"
+pattern = '[R]SCD|[r]scd'
+reason = "The repository's own abbreviation in report titles, schema versions, variable names and file names; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "paths.py"
+class = "private-name"
+pattern = '[R]SCD'
+reason = "The repository's own abbreviation in report titles, schema versions, variable names and file names; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "replicator/*"
+class = "private-name"
+pattern = '[A]nderson'
+reason = "Author name in citation, license and metadata; allowed in public repositories by the author identity policy"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "replicator/*"
+class = "private-name"
+pattern = '[R]SCD'
+reason = "The repository's own project abbreviation; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "replicator/*"
+class = "private-name"
+pattern = '[C]D2'
+reason = "Predecessor dataset versions named in the readme, migration crosswalks, loaders and series notes; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "replicator/*"
+class = "private-name"
+pattern = '[S]haikhChoppedTables'
+reason = "Bundled input folder holding published tables; part of the data layout of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "replicator/config/*"
+class = "private-name"
+pattern = '[R]SCD'
+reason = "The repository's own project abbreviation; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "replicator/inputs_bundled/*"
+class = "private-name"
+pattern = '[N]icholas'
+reason = "Author name in citation, license and metadata; allowed in public repositories by the author identity policy"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "replicator/inputs_bundled/*"
+class = "private-name"
+pattern = '[A]nderson'
+reason = "Author name in citation, license and metadata; allowed in public repositories by the author identity policy"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "replicator/inputs_bundled/*"
+class = "private-name"
+pattern = '[R]obert'
+reason = "Authors and data providers named in metadata and documents; unrelated people and public sources"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "replicator/inputs_bundled/*"
+class = "private-name"
+pattern = '[R]SCD'
+reason = "The repository's own project abbreviation; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "replicator/inputs_bundled/*"
+class = "private-name"
+pattern = '[C]D2'
+reason = "Predecessor dataset versions named in the readme, migration crosswalks, loaders and series notes; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "replicator/inputs_bundled/*"
+class = "private-name"
+pattern = '[N]ew\ School'
+reason = "Bibliographic mention of a third-party working paper or dissertation as a data source; public citation"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "replicator/inputs_bundled/*"
+class = "private-name"
+pattern = '[N]SSR'
+reason = "Unpublished third-party working paper named as a data source; public citation"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "replicator/inputs_bundled/*"
+class = "private-name"
+pattern = '[S]haikhChoppedTables'
+reason = "Bundled input folder holding published tables; part of the data layout of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "replicator/inputs_bundled/*"
+class = "private-name"
+pattern = '[r]scd'
+reason = "The repository's own abbreviation in report titles, schema versions, variable names and file names; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "replicator/inputs_bundled/SalvagedInputs/*"
+class = "private-name"
+pattern = '[R]SCD'
+reason = "The repository's own project abbreviation; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "replicator/inputs_bundled/SalvagedInputs/*"
+class = "private-name"
+pattern = '[C]D2'
+reason = "Predecessor dataset versions named in the readme, migration crosswalks, loaders and series notes; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "replicator/inputs_bundled/SalvagedInputs/*"
+class = "private-name"
+pattern = '[S]haikhChoppedTables'
+reason = "Bundled input folder holding published tables; part of the data layout of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "replicator/inputs_bundled/SalvagedInputs/book_data/Reconstructed/*"
+class = "private-name"
+pattern = '[R]SCD'
+reason = "The repository's own project abbreviation; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "replicator/inputs_bundled/SalvagedInputs/book_data/Reconstructed/*"
+class = "private-name"
+pattern = '[N]ew\ School'
+reason = "Bibliographic mention of a third-party working paper or dissertation as a data source; public citation"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "replicator/inputs_bundled/SalvagedInputs/book_data/Reconstructed/*"
+class = "private-name"
+pattern = '[N]SSR'
+reason = "Unpublished third-party working paper named as a data source; public citation"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "replicator/inputs_bundled/SalvagedInputs/book_data/Reconstructed/*"
+class = "private-name"
+pattern = '[S]haikhChoppedTables'
+reason = "Bundled input folder holding published tables; part of the data layout of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "replicator/inputs_bundled/SalvagedInputs/book_data/Reconstructed/BEA_1993_FA_methodology/*"
+class = "private-name"
+pattern = '[R]SCD'
+reason = "The repository's own project abbreviation; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "replicator/inputs_bundled/SalvagedInputs/book_data/Reconstructed/BEA_1993_FA_methodology/*"
+class = "private-name"
+pattern = '[S]haikhChoppedTables'
+reason = "Bundled input folder holding published tables; part of the data layout of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "replicator/inputs_bundled/SalvagedInputs/book_data/?haikhChoppedTables/*"
+class = "private-name"
+pattern = '[R]obert'
+reason = "Authors and data providers named in metadata and documents; unrelated people and public sources"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "replicator/inputs_bundled/SalvagedInputs/book_data/?haikhChoppedTables/*"
+class = "private-name"
+pattern = '[S]haikhAbsorbed'
+reason = "Bundled input folder holding published tables; part of the data layout of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "replicator/inputs_bundled/SalvagedInputs/extension_benchmarks/CD2_v1.3/*"
+class = "private-name"
+pattern = '[N]icholas'
+reason = "Author name in citation, license and metadata; allowed in public repositories by the author identity policy"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "replicator/inputs_bundled/SalvagedInputs/extension_benchmarks/CD2_v1.3/*"
+class = "private-name"
+pattern = '[A]nderson'
+reason = "Author name in citation, license and metadata; allowed in public repositories by the author identity policy"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "replicator/inputs_bundled/SalvagedInputs/figures_reference/*"
+class = "private-name"
+pattern = '[V]olcker'
+reason = "Historical economic-episode label in series code, notes and logs; a public subject"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "replicator/inputs_bundled/SalvagedInputs/methodology_decisions/*"
+class = "private-name"
+pattern = '[N]icholas'
+reason = "Author name in citation, license and metadata; allowed in public repositories by the author identity policy"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "replicator/inputs_bundled/SalvagedInputs/methodology_decisions/*"
+class = "private-name"
+pattern = '[A]nderson'
+reason = "Author name in citation, license and metadata; allowed in public repositories by the author identity policy"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "replicator/inputs_bundled/SalvagedInputs/methodology_decisions/*"
+class = "private-name"
+pattern = '[C]D2'
+reason = "Predecessor dataset versions named in the readme, migration crosswalks, loaders and series notes; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "replicator/lib/*"
+class = "private-name"
+pattern = '[R]SCD'
+reason = "The repository's own project abbreviation; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "replicator/lib/*"
+class = "private-name"
+pattern = '[r]scd'
+reason = "The repository's own abbreviation in report titles, schema versions, variable names and file names; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "replicator/lib/L01_loaders/*"
+class = "private-name"
+pattern = '[V]olcker'
+reason = "Historical economic-episode label in series code, notes and logs; a public subject"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "replicator/lib/L01_loaders/*"
+class = "private-name"
+pattern = '[R]SCD'
+reason = "The repository's own project abbreviation; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "replicator/lib/L01_loaders/*"
+class = "private-name"
+pattern = '[C]D2'
+reason = "Predecessor dataset versions named in the readme, migration crosswalks, loaders and series notes; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "replicator/lib/L01_loaders/*"
+class = "private-name"
+pattern = '[N]SSR'
+reason = "Unpublished third-party working paper named as a data source; public citation"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "replicator/lib/L01_loaders/*"
+class = "private-name"
+pattern = '[S]haikhChoppedTables'
+reason = "Bundled input folder holding published tables; part of the data layout of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "replicator/lib/P02_processors/*"
+class = "private-name"
+pattern = '[V]olcker'
+reason = "Historical economic-episode label in series code, notes and logs; a public subject"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "replicator/lib/P02_processors/*"
+class = "private-name"
+pattern = '[C]D2'
+reason = "Predecessor dataset versions named in the readme, migration crosswalks, loaders and series notes; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "replicator/lib/S00_setup/*"
+class = "private-name"
+pattern = '[R]obert'
+reason = "Authors and data providers named in metadata and documents; unrelated people and public sources"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "replicator/lib/S00_setup/*"
+class = "private-name"
+pattern = '[R]SCD'
+reason = "The repository's own project abbreviation; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "replicator/lib/V03_validators/*"
+class = "private-name"
+pattern = '[R]SCD'
+reason = "The repository's own project abbreviation; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "replicator/lib/V03_validators/*"
+class = "private-name"
+pattern = '[C]D2'
+reason = "Predecessor dataset versions named in the readme, migration crosswalks, loaders and series notes; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "replicator/lib/V03_validators/*"
+class = "private-name"
+pattern = '[S]haikhChoppedTables'
+reason = "Bundled input folder holding published tables; part of the data layout of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "replicator/lib/loaders/*"
+class = "private-name"
+pattern = '[R]SCD'
+reason = "The repository's own project abbreviation; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "replicator/lib/utils/*"
+class = "private-name"
+pattern = '[N]icholas'
+reason = "Author name in citation, license and metadata; allowed in public repositories by the author identity policy"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "replicator/lib/utils/*"
+class = "private-name"
+pattern = '[A]nderson'
+reason = "Author name in citation, license and metadata; allowed in public repositories by the author identity policy"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "replicator/lib/utils/*"
+class = "private-name"
+pattern = '[R]obert'
+reason = "Authors and data providers named in metadata and documents; unrelated people and public sources"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "replicator/lib/utils/*"
+class = "private-name"
+pattern = '[R]SCD'
+reason = "The repository's own project abbreviation; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "replicator/lib/utils/*"
+class = "private-name"
+pattern = '[C]D2'
+reason = "Predecessor dataset versions named in the readme, migration crosswalks, loaders and series notes; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "replicator/lib/utils/*"
+class = "private-name"
+pattern = '[N]ew\ School'
+reason = "Bibliographic mention of a third-party working paper or dissertation as a data source; public citation"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "replicator/lib/utils/*"
+class = "private-name"
+pattern = '[N]SSR'
+reason = "Unpublished third-party working paper named as a data source; public citation"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "replicator/lib/utils/*"
+class = "private-name"
+pattern = '[S]haikhAbsorbed|[S]haikhChoppedTables'
+reason = "Bundled input folder holding published tables; part of the data layout of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "replicator/lib/utils/*"
+class = "private-name"
+pattern = '[R]SCD|[r]scd'
+reason = "The repository's own abbreviation in report titles, schema versions, variable names and file names; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "replicator/scripts/*"
+class = "private-name"
+pattern = '[R]SCD'
+reason = "The repository's own project abbreviation; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "replicator/scripts/*"
+class = "private-name"
+pattern = '[C]D2'
+reason = "Predecessor dataset versions named in the readme, migration crosswalks, loaders and series notes; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "replicator/scripts/*"
+class = "private-name"
+pattern = '[R]SCD|[r]scd'
+reason = "The repository's own abbreviation in report titles, schema versions, variable names and file names; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "requirements.txt"
+class = "private-name"
+pattern = '[R]SCD'
+reason = "The repository's own project abbreviation; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "research/*"
+class = "private-name"
+pattern = '[N]icholas'
+reason = "Author name in citation, license and metadata; allowed in public repositories by the author identity policy"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "research/*"
+class = "private-name"
+pattern = '[L]uigi'
+reason = "Name of a festschrift honoree in series notes; an unrelated public person"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "research/*"
+class = "private-name"
+pattern = '[R]obert'
+reason = "Authors and data providers named in metadata and documents; unrelated people and public sources"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "research/*"
+class = "private-name"
+pattern = '[V]olcker'
+reason = "Historical economic-episode label in series code, notes and logs; a public subject"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "research/*"
+class = "private-name"
+pattern = '[R]SCD'
+reason = "The repository's own project abbreviation; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "research/*"
+class = "private-name"
+pattern = '[C]D2'
+reason = "Predecessor dataset versions named in the readme, migration crosswalks, loaders and series notes; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "research/*"
+class = "private-name"
+pattern = '[N]ew\ School'
+reason = "Bibliographic mention of a third-party working paper or dissertation as a data source; public citation"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "research/*"
+class = "private-name"
+pattern = '[N]SSR'
+reason = "Unpublished third-party working paper named as a data source; public citation"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "research/*"
+class = "private-name"
+pattern = '[S]haikhChoppedTables'
+reason = "Bundled input folder holding published tables; part of the data layout of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "research/*"
+class = "private-name"
+pattern = '[r]scd'
+reason = "The repository's own abbreviation in report titles, schema versions, variable names and file names; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "series_registry.json"
+class = "private-name"
+pattern = '[N]icholas'
+reason = "Author name in citation, license and metadata; allowed in public repositories by the author identity policy"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "series_registry.json"
+class = "private-name"
+pattern = '[A]nderson'
+reason = "Author name in citation, license and metadata; allowed in public repositories by the author identity policy"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "series_registry.json"
+class = "private-name"
+pattern = '[R]obert'
+reason = "Authors and data providers named in metadata and documents; unrelated people and public sources"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "series_registry.json"
+class = "private-name"
+pattern = '[V]olcker'
+reason = "Historical economic-episode label in series code, notes and logs; a public subject"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "series_registry.json"
+class = "private-name"
+pattern = '[R]SCD'
+reason = "The repository's own project abbreviation; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "series_registry.json"
+class = "private-name"
+pattern = '[C]D2'
+reason = "Predecessor dataset versions named in the readme, migration crosswalks, loaders and series notes; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "series_registry.json"
+class = "private-name"
+pattern = '[N]ew\ School'
+reason = "Bibliographic mention of a third-party working paper or dissertation as a data source; public citation"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "series_registry.json"
+class = "private-name"
+pattern = '[N]SSR'
+reason = "Unpublished third-party working paper named as a data source; public citation"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "series_registry.json"
+class = "private-name"
+pattern = '[S]haikhChoppedTables'
+reason = "Bundled input folder holding published tables; part of the data layout of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "series_registry.json"
+class = "private-name"
+pattern = '[r]scd'
+reason = "The repository's own abbreviation in report titles, schema versions, variable names and file names; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "viz/*"
+class = "private-name"
+pattern = '[R]SCD'
+reason = "The repository's own project abbreviation; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "viz/*"
+class = "private-name"
+pattern = '[r]scd'
+reason = "The repository's own abbreviation in report titles, schema versions, variable names and file names; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "replicator/inputs_bundled/SalvagedInputs/methodology_decisions/CD2_series_registry_v2.0.json"
+class = "private-name"
+pattern = '"institution": "The [N]ew\ School'
+reason = "Owner affiliation line in a registry data file; this commit may not edit data files. Owner action: regenerate at source with that wording removed"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "replicator/inputs_bundled/series_registry.json"
+class = "private-name"
+pattern = '"institution": "The [N]ew\ School'
+reason = "Owner affiliation line in a registry data file; this commit may not edit data files. Owner action: regenerate at source with that wording removed"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "replicator/inputs_bundled/series_registry.json.pre_wl1_bak"
+class = "private-name"
+pattern = '"institution": "The [N]ew\ School'
+reason = "Owner affiliation line in a registry data file; this commit may not edit data files. Owner action: regenerate at source with that wording removed"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "series_registry.json"
+class = "private-name"
+pattern = '"institution": "The [N]ew\ School'
+reason = "Owner affiliation line in a registry data file; this commit may not edit data files. Owner action: regenerate at source with that wording removed"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "docs/chapters/CHAPTER_FIGURE_TABLE_INDEX.json"
+class = "private-name"
+pattern = '"source": "[R]obin'
+reason = "Internal data-store label in a source field of a data file used by a published release; identifier rename needs an owner decision"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "docs/chapters/SERIES_CANDIDATE_LIST.json"
+class = "private-name"
+pattern = '"source": "[R]obin'
+reason = "Internal data-store label in a source field of a data file used by a published release; identifier rename needs an owner decision"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "replicator/inputs_bundled/SalvagedInputs/figures_reference/HDARP_SERIES_LINKAGE.json"
+class = "private-name"
+pattern = '"source": "[R]obin'
+reason = "Internal data-store label in a source field of a data file used by a published release; identifier rename needs an owner decision"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "replicator/inputs_bundled/series_registry.json"
+class = "private-name"
+pattern = '"source": "[R]obin'
+reason = "Internal data-store label in a source field of a data file used by a published release; identifier rename needs an owner decision"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "replicator/inputs_bundled/series_registry.json.pre_wl1_bak"
+class = "private-name"
+pattern = '"source": "[R]obin'
+reason = "Internal data-store label in a source field of a data file used by a published release; identifier rename needs an owner decision"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "series_registry.json"
+class = "private-name"
+pattern = '"source": "[R]obin'
+reason = "Internal data-store label in a source field of a data file used by a published release; identifier rename needs an owner decision"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "research/S213_research.json"
+class = "private-name"
+pattern = '[R]obin\ BEA\ mirror'
+reason = "Internal data-store name in a research-notes data file; owner action: regenerate at source with that wording removed"
+owner = "repository-maintainer"
+review_by = 2027-06-30
